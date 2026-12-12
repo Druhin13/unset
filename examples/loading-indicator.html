@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Unset v1.0.0">
+<meta name="author" content="Druhin Tarafder">
+<meta name="unset:repository" content="https://github.com/Druhin13/unset">
+<title>Unset - Inline loading indicator</title>
+<style>
+:root{color-scheme:light dark;font-family:Arial,Helvetica,sans-serif}*{box-sizing:border-box}body{margin:0;background:Canvas;color:CanvasText}main{max-width:820px;margin:auto;padding:clamp(20px,5vw,56px)}a{color:inherit}h1{letter-spacing:-.055em;font-size:clamp(2rem,5vw,3.75rem);line-height:1.05;margin:1.5rem 0 1rem}p{max-width:58ch;line-height:1.5}button{font:inherit;padding:.65rem 1rem;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.art{position:relative;width:100%;max-width:680px;aspect-ratio:16/9;overflow:hidden;contain:layout paint style;pointer-events:none;border:1px solid GrayText;margin:1.5rem 0}.art canvas,.art [data-tc-fallback]{position:absolute;inset:0;width:100%;height:100%}.art [data-tc-fallback]{display:grid;place-items:center;padding:1rem;text-align:center}.art [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.art canvas{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<a href="../index.html">Unset / Studio</a>
+<h1>Inline loading indicator</h1>
+<p>The indicator releases when the simulated application becomes ready, or when its hard deadline is reached.</p>
+<div class="art" id="artwork" data-tc-state="waiting" aria-hidden="true"><canvas hidden></canvas><span data-tc-fallback hidden>Loading</span></div>
+<button type="button" id="finish">Signal ready</button> <button type="button" id="restart">Restart demo</button><p id="state" role="status">Waiting for readiness.</p>
+<p><a href="https://github.com/Druhin13/unset">Source repository</a> &middot; <a href="https://druh.in">Druhin Tarafder</a></p>
+</main>
+<script src="../src/engine.js"></script>
+<script src="../src/runtime.js"></script>
+<script>
+const root=document.getElementById('artwork'),state=document.getElementById('state');
+let controller;
+const observe=new MutationObserver(()=>{if(root.dataset.tcState==='complete')state.textContent='Loading indicator released. The page remains interactive.';});
+observe.observe(root,{attributes:true,attributeFilter:['data-tc-state']});
+function start(){controller?.destroy();root.style.backgroundColor='transparent';root.dataset.tcState='waiting';state.textContent='Waiting for readiness.';controller=mountTypeCutInline(root,{text:'Making space for what comes next. Everything begins with a word.',seed:3912,webMode:'loading',ready:'manual',maxWait:2200,startDelay:140,startMode:'transparent',startDuration:.7,endMode:'transparent',endDuration:.8,duration:5.56});}
+document.getElementById('finish').addEventListener('click',()=>controller.done());
+document.getElementById('restart').addEventListener('click',start);
+start();
+</script>
+</body>
+</html>
