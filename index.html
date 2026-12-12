@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f8f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131414" media="(prefers-color-scheme: dark)">
+<meta name="author" content="Druhin Tarafder">
+<title>Unset — Typography studio</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to controls</a>
+<header>
+ <div class="identity"><h1>Unset</h1><span class="version mono">v1.0.0</span><span class="subtitle">Typography studio</span></div>
+ <div class="header-actions"><button id="remix" type="button" class="black"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>New variation</button></div>
+</header>
+<main class="app">
+ <section class="workspace" aria-label="Animation preview">
+  <div class="worktop"><div class="scene-group"><span class="eyebrow">Preview</span><span id="scene">Character fragments</span><span class="frameid" id="frame"></span></div><span class="frameid" id="dimensions">720 &times; 1280 / 9:16</span></div>
+  <div class="view"><div class="artboard"><canvas id="art" width="720" height="1280" role="img" aria-label="Kinetic typography animation generated from your text"></canvas><div id="empty" class="empty" hidden>Enter text to begin</div></div></div>
+  <div class="transport-panel">
+   <div class="transport"><button id="play" type="button" class="black" aria-label="Play animation" aria-describedby="motionNotice">Play</button><input id="seek" aria-label="Animation position" type="range" min="0" max="5.56" step=".001" value="0"><output for="seek" id="time" aria-live="off">0.00 / 5.56</output></div>
+   <div id="timeline" class="timeline" role="group" aria-label="Animation phases"></div>
+   <details class="keyframes"><summary>Keyframes <span class="small" aria-hidden="true">6 previews</span></summary><div id="storyboard" class="storyboard" role="group" aria-label="Composition keyframes"></div></details>
+   <div class="foot"><span id="motionNotice">Rapid high-contrast cuts. Playback starts paused.</span><span class="copyright">© <span id="copyright-year">2026</span> <a href="https://druh.in" target="_blank" rel="noopener noreferrer">Druhin Tarafder</a></span></div>
+  </div>
+ </section>
+ <aside class="inspector" id="controls" aria-labelledby="controlsHeading" tabindex="-1">
+  <div class="inspector-head"><h2 id="controlsHeading">Edit composition</h2><div class="tablist" role="tablist" aria-label="Studio controls"><button id="tab-design" type="button" role="tab" aria-selected="true" aria-controls="panel-design" tabindex="0">Design</button><button id="tab-motion" type="button" role="tab" aria-selected="false" aria-controls="panel-motion" tabindex="-1">Motion</button><button id="tab-export" type="button" role="tab" aria-selected="false" aria-controls="panel-export" tabindex="-1">Export</button></div></div>
+  <div class="panels">
+   <section class="tabpanel" id="panel-design" role="tabpanel" aria-labelledby="tab-design">
+    <div class="section"><div class="field"><div class="split"><label for="text">Your text</label><span class="small mono" id="count"></span></div><textarea id="text" maxlength="16000" spellcheck="false" placeholder="Enter any text..." aria-describedby="textHelp"></textarea><p class="small" id="textHelp">Short text repeats. Longer text flows through the artwork.</p></div></div>
+    <div class="section"><div class="field"><label for="sequence">Composition</label><select id="sequence"><option value="generative" selected>Full sequence</option><option value="glyph">Character-led</option><option value="columns">Column-led</option><option value="editorial">Editorial-led</option><option value="paragraph">Paragraph-led</option></select></div><div class="field"><label for="aspect">Aspect ratio</label><select id="aspect"><option>9:16</option><option>4:5</option><option>1:1</option><option>16:9</option><option>21:9</option></select></div></div>
+    <div class="section"><div class="field"><label for="palette">Colour palette</label><select id="palette"><option value="primary">Primary / brutalist</option><option value="auto">Generated from text</option><option value="acid">Acid</option><option value="signal">Signal</option><option value="heat">Heat</option><option value="electric">Electric</option><option value="ink">Ink</option><option value="violet">Violet</option><option value="mono">Monochrome / signal</option><option value="custom">Custom</option></select></div><div class="swatches" id="swatches" role="group" aria-label="Custom accent colours"></div><p class="small">Select a swatch to customise the palette.</p></div>
+    <details class="advanced" id="artDirection"><summary>Advanced art direction</summary><div class="advanced-body"><div class="field"><div class="range-label"><label for="density">Type density</label><output id="densityOut" for="density" aria-live="off"></output></div><input id="density" type="range" min=".72" max="1.35" step=".01" value="1"></div><div id="creativeControls"></div><div class="field"><label for="interaction">Interaction</label><select id="interaction"><option value="off">Off</option><option value="pointer">Pointer masks</option></select></div><div class="field"><label for="seed">Variation seed</label><input id="seed" type="number" min="0" max="4294967295" step="1"></div><div class="field" role="group" aria-labelledby="lockLabel"><h3 id="lockLabel">Lock when remixing</h3><div class="lockrow"><label><input id="lockLayout" type="checkbox"> Layout</label><label><input id="lockRhythm" type="checkbox"> Rhythm</label><label><input id="lockColor" type="checkbox"> Colour</label></div></div><p class="small" id="analysis"></p></div></details>
+   </section>
+   <section class="tabpanel" id="panel-motion" role="tabpanel" aria-labelledby="tab-motion" hidden>
+    <div class="section"><h2>Playback</h2><div class="fields"><div class="field"><label for="duration">Duration (s)</label><input id="duration" type="number" min="1" max="60" step=".01" value="5.56"></div><div class="field"><label for="speed">Speed</label><select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div></div><div class="field"><div class="range-label"><label for="rate">Cut frequency</label><output id="rateOut" for="rate" aria-live="off"></output></div><input id="rate" type="range" min="4" max="16" step="1" value="10"></div><label class="check"><span>Loop animation</span><input id="loop" type="checkbox" checked></label><label class="check"><span>Lower-flash preview (2 fps)</span><input id="lowFlash" type="checkbox"></label><p class="small">Use lower-flash playback to reduce the frequency of cuts.</p></div>
+    <div class="section"><h2>Entrance &amp; exit</h2><p class="small">Assemble and dismantle while the artwork continues to animate.</p><div id="edges"></div><p class="small" id="edgeNote" role="status"></p></div>
+   </section>
+   <section class="tabpanel" id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden>
+    <div class="section"><h2>Website</h2><p class="small">Lightweight, inline artwork without a blocking overlay.</p><div class="field"><label for="webMode">Placement</label><select id="webMode"><option value="loading">Inline loading indicator</option><option value="loop">Inline continuous loop</option></select></div><div class="stack" id="readyFields"><div class="field"><label for="ready">Release when</label><select id="ready"><option value="dom">DOM ready</option><option value="load">Window loaded</option><option value="manual">App signals ready</option></select></div><div class="field"><label for="maxWait">Hard cap (ms)</label><input id="maxWait" type="number" min="300" max="4000" step="100" value="2200"></div></div><button id="loader" type="button" class="black full">Export website embed</button><p class="small">Loading mode uses idle scheduling and restrained colour. Both modes respect reduced motion and pause off-screen.</p></div>
+    <div class="section"><h2>Artwork</h2><div class="rowbuttons three"><button id="png" type="button" title="Export current frame as PNG">PNG</button><button id="html" type="button" title="Export standalone HTML animation">HTML</button><button id="webm" type="button" title="Record one loop as WebM video">WebM</button></div><p class="small">Still image, standalone animation or video.</p></div>
+    <div class="section"><h2>Project setup</h2><div class="rowbuttons"><button id="save" type="button">Save setup</button><button id="load" type="button">Load setup</button></div><input id="file" type="file" accept=".json,application/json" aria-label="Import project setup"><p class="small">Save or restore your settings as JSON.</p></div>
+    <p class="notice" id="status" role="status" aria-live="polite"></p>
+   </section>
+  </div>
+ </aside>
+</main>
+<script src="src/engine.js"></script>
+<script src="src/runtime.js"></script>
+<script src="src/studio.js"></script>
+</body></html>
