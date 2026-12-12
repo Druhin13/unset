@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#f8f8f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131414" media="(prefers-color-scheme: dark)">
 <meta name="author" content="Druhin Tarafder">
+<meta name="generator" content="Unset v1.0.0">
+<meta name="unset:developer-url" content="https://druh.in">
+<meta name="unset:github" content="https://github.com/Druhin13">
+<meta name="unset:repository" content="https://github.com/Druhin13/unset">
 <title>Unset — Typography studio</title>
 <link rel="stylesheet" href="src/styles.css">
 </head>
@@ -43,6 +47,7 @@
     <div class="section"><h2>Website</h2><p class="small">Lightweight, inline artwork without a blocking overlay.</p><div class="field"><label for="webMode">Placement</label><select id="webMode"><option value="loading">Inline loading indicator</option><option value="loop">Inline continuous loop</option></select></div><div class="stack" id="readyFields"><div class="field"><label for="ready">Release when</label><select id="ready"><option value="dom">DOM ready</option><option value="load">Window loaded</option><option value="manual">App signals ready</option></select></div><div class="field"><label for="maxWait">Hard cap (ms)</label><input id="maxWait" type="number" min="300" max="4000" step="100" value="2200"></div></div><button id="loader" type="button" class="black full">Export website embed</button><p class="small">Loading mode uses idle scheduling and restrained colour. Both modes respect reduced motion and pause off-screen.</p></div>
     <div class="section"><h2>Artwork</h2><div class="rowbuttons three"><button id="png" type="button" title="Export current frame as PNG">PNG</button><button id="html" type="button" title="Export standalone HTML animation">HTML</button><button id="webm" type="button" title="Record one loop as WebM video">WebM</button></div><p class="small">Still image, standalone animation or video.</p></div>
     <div class="section"><h2>Project setup</h2><div class="rowbuttons"><button id="save" type="button">Save setup</button><button id="load" type="button">Load setup</button></div><input id="file" type="file" accept=".json,application/json" aria-label="Import project setup"><p class="small">Save or restore your settings as JSON.</p></div>
+    <div class="section"><h2>Export attribution</h2><p class="small">Unset v1.0.0 · Druhin Tarafder · <a href="https://druh.in" target="_blank" rel="noopener noreferrer">druh.in</a> · <a href="https://github.com/Druhin13/unset" target="_blank" rel="noopener noreferrer">GitHub repository</a></p><p class="small">Software attribution is embedded in every export. No visible watermark.</p></div>
     <p class="notice" id="status" role="status" aria-live="polite"></p>
    </section>
   </div>
@@ -50,5 +55,6 @@
 </main>
 <script src="src/engine.js"></script>
 <script src="src/runtime.js"></script>
+<script src="src/metadata.js"></script>
 <script src="src/studio.js"></script>
 </body></html>
