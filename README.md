@@ -44,4 +44,4 @@ Open `http://localhost:8080`.
 
 ## Inspiration
 
-Inspired by [TYPE01 — TYPEONE Magazine #06](https://in.pinterest.com/pin/677651075230346889/), featuring the work of Ksawery Komputery.
+Inspired by [Symphony in Acid](https://ksawerykomputery.com/works/max-cooper-symphony-in-acid) by Ksawery Komputery for Max Cooper, discovered through [TYPE01 — TYPEONE Magazine #06](https://type-01.com/product/typeone-magazine-issue-06/).
